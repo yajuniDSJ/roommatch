@@ -29,3 +29,12 @@ VERSION 2 (NOV 2026): Nueva interfaz móvil, retratos fotorrealistas ficticios g
 VERSIÓN 4 (NOV 2026): controles flotantes superiores de solo iconos; presentación de portada y home con transiciones fotográficas; registro con fotografía obligatoria y cambio de foto en Mi cuenta; cuentas separadas por correo y contraseña, que pueden volver a iniciar sesión desde el MISMO navegador/perfil. Las claves se derivan mediante PBKDF2 en el navegador, pero este es un prototipo: no es autenticación segura para producción. El almacenamiento local puede borrarse si el usuario limpia datos del sitio, usa modo incógnito u otro dispositivo. Para cuentas reales compartidas entre dispositivos y fotos persistentes es imprescindible integrar backend, base de datos, almacenamiento seguro y autenticación de servidor.
 
 NOVEDADES V5: Portada y banner rotan fotografías cada 3 segundos, con transición suave. Chat simula respuestas automáticas de cada roomie después de aproximadamente 1,3 segundos y conserva el historial en el mismo navegador. No es un chat multiusuario real.
+
+
+ROOMMATCH V11 - CAMBIOS
+Portada premium con mensajes de marca actualizados y transicion automatica de fotos cada 3 segundos.
+Nueva jerarquia visual del login, botones de acceso y tarjetas; interfaz mobile-first tipo app iPhone.
+Sede unica: UPC Monterrico. Se conserva matching demo, chat, galerias y vista ampliada.
+En iPhone, el boton de pantalla completa usa un modo visual inmersivo; Safari no permite ocultar siempre sus barras nativas. Para modo independiente, abrir desde Agregar a pantalla de inicio.
+Cuentas de prueba almacenadas localmente en el navegador: no usar con datos reales ni contrasenas personales.
+Actualizar todos los archivos en GitHub Pages y verificar la vista previa de WhatsApp tras la publicacion.

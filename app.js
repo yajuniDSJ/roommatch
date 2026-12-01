@@ -1,15 +1,10 @@
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-const CAMPUSES = [
-  { campus: 'Monterrico', district: 'Santiago de Surco' },
-  { campus: 'San Isidro', district: 'San Isidro' },
-  { campus: 'San Miguel', district: 'San Miguel' },
-  { campus: 'Villa', district: 'Chorrillos' }
-];
-const campusDistrict = campus => CAMPUSES.find(x => x.campus === campus)?.district || 'Santiago de Surco';
-const districtList = CAMPUSES.map(x => x.district);
-const campusList = CAMPUSES.map(x => x.campus);
+const CAMPUSES = [{ campus: 'Monterrico', district: 'Monterrico' }];
+const campusDistrict = campus => 'Monterrico';
+const districtList = ['Monterrico'];
+const campusList = ['Monterrico'];
 const careers = ['Administración', 'Arquitectura', 'Comunicación', 'Derecho', 'Diseño', 'Ingeniería Civil', 'Ingeniería Industrial', 'Ingeniería de Sistemas', 'Marketing', 'Psicología'];
 const roomTypes = ['Individual', 'Compartida'];
 const lifestyleOptions = ['Tranquilo', 'Sociable', 'Flexible'];
@@ -34,19 +29,19 @@ const baseGalleries = {
     { src: galleryAssets.r4, caption: 'Cocina equipada para roomies' }
   ],
   'San Isidro': [
-    { src: galleryAssets.z3, caption: 'Avenida segura y moderna cerca de la sede San Isidro' },
+    { src: galleryAssets.z3, caption: 'Avenida segura y moderna cerca de la Sede Monterrico' },
     { src: galleryAssets.r1, caption: 'Dormitorio con escritorio y buena iluminación' },
     { src: galleryAssets.r4, caption: 'Cocina moderna con barra' },
     { src: galleryAssets.r3, caption: 'Sala acogedora con áreas comunes' }
   ],
   'San Miguel': [
-    { src: galleryAssets.z2, caption: 'Zona universitaria arbolada en San Miguel' },
+    { src: galleryAssets.z2, caption: 'Zona universitaria arbolada cerca de la Sede Monterrico' },
     { src: galleryAssets.r2, caption: 'Habitación compartida para dos estudiantes' },
     { src: galleryAssets.r4, caption: 'Cocina funcional y compartida' },
     { src: galleryAssets.r3, caption: 'Área social cómoda y ordenada' }
   ],
   Villa: [
-    { src: galleryAssets.z1, caption: 'Calle residencial tranquila cerca de la sede Villa' },
+    { src: galleryAssets.z1, caption: 'Calle residencial tranquila cerca de la Sede Monterrico' },
     { src: galleryAssets.r2, caption: 'Dormitorio doble con escritorios' },
     { src: galleryAssets.r1, caption: 'Dormitorio individual con vista urbana' },
     { src: galleryAssets.r4, caption: 'Cocina lista para compartir' }
@@ -54,7 +49,7 @@ const baseGalleries = {
 };
 const profileGalleries = {
   1: [
-    { src: galleryAssets.z4, caption: 'Zona residencial tranquila en Surco, cerca de UPC Monterrico' },
+    { src: galleryAssets.z4, caption: 'Zona residencial tranquila cerca de UPC Monterrico' },
     { src: galleryAssets.r1, caption: 'Habitación privada con luz natural y escritorio' },
     { src: galleryAssets.r3, caption: 'Sala compartida ideal para conversar y estudiar' },
     { src: galleryAssets.r4, caption: 'Cocina funcional lista para compartir' }
@@ -63,7 +58,7 @@ const profileGalleries = {
     ,{ src: galleryAssets.e6, caption: 'Espacio tranquilo para estudiar' }
   ],
   2: [
-    { src: galleryAssets.z3, caption: 'Avenida moderna y segura en San Isidro' },
+    { src: galleryAssets.z3, caption: 'Avenida moderna y segura en Monterrico' },
     { src: galleryAssets.r4, caption: 'Cocina contemporánea con barra y acabados modernos' },
     { src: galleryAssets.r1, caption: 'Dormitorio individual ordenado con escritorio' },
     { src: galleryAssets.r3, caption: 'Área común cómoda para relajarse después de clases' }
@@ -72,7 +67,7 @@ const profileGalleries = {
     ,{ src: galleryAssets.e5, caption: 'Balcón con vista urbana' }
   ],
   3: [
-    { src: galleryAssets.z2, caption: 'Entorno universitario arbolado en San Miguel' },
+    { src: galleryAssets.z2, caption: 'Entorno universitario arbolado en Monterrico' },
     { src: galleryAssets.r2, caption: 'Habitación compartida juvenil para dos estudiantes' },
     { src: galleryAssets.r3, caption: 'Sala acogedora con buena iluminación' },
     { src: galleryAssets.r4, caption: 'Cocina compartida organizada y luminosa' }
@@ -81,7 +76,7 @@ const profileGalleries = {
     ,{ src: galleryAssets.e3, caption: 'Sala compartida muy acogedora' }
   ],
   4: [
-    { src: galleryAssets.z1, caption: 'Calle residencial soleada cerca de la sede Villa' },
+    { src: galleryAssets.z1, caption: 'Calle residencial soleada cerca de la Sede Monterrico' },
     { src: galleryAssets.r2, caption: 'Dormitorio doble con escritorios y buena ventilación' },
     { src: galleryAssets.r4, caption: 'Cocina lista para convivencias prácticas' },
     { src: galleryAssets.r1, caption: 'Dormitorio alternativo con vista urbana' }
@@ -90,7 +85,7 @@ const profileGalleries = {
     ,{ src: galleryAssets.e6, caption: 'Estación de trabajo junto a la ventana' }
   ],
   5: [
-    { src: galleryAssets.z4, caption: 'Calles tranquilas y conectadas de Monterrico' },
+    { src: galleryAssets.z4, caption: 'Calles tranquilas y conectadas cerca de la Sede Monterrico' },
     { src: galleryAssets.r3, caption: 'Sala moderna para estudiar o compartir momentos' },
     { src: galleryAssets.r1, caption: 'Habitación individual cómoda y fotogénica' },
     { src: galleryAssets.r4, caption: 'Cocina equipada para una convivencia práctica' }
@@ -114,11 +109,11 @@ function seededGallery(seed='Monterrico', campus='Monterrico') {
   return [base[n%base.length], extras[indices[0]], base[(n+1)%base.length], extras[indices[1]], base[(n+2)%base.length], extras[indices[2]]];
 }
 const people = [
-  { id: 1, name: 'Valeria Torres', age: 21, career: 'Arquitectura', uni: 'UPC', campus: 'Monterrico', zone: 'Santiago de Surco', budget: 950, room: 'Individual', style: 'Tranquilo', habits: ['Ordenado', 'Estudia de noche', 'No fuma'], score: 97, bio: 'Soy estudiante de Arquitectura UPC. Me gustan los espacios bonitos, ordenados y tranquilos para estudiar.', intro: '¡Hola! También busco por Monterrico 😊 ¿Tú qué sede UPC frecuentas?', gallery: profileGalleries[1] },
-  { id: 2, name: 'Diego Ramírez', age: 22, career: 'Ingeniería Industrial', uni: 'UPC', campus: 'San Isidro', zone: 'San Isidro', budget: 1200, room: 'Individual', style: 'Sociable', habits: ['Cocina en casa', 'Ordenado', 'No fuma'], score: 94, bio: 'Me organizo bien con los gastos, practico deporte y busco convivencia clara y respetuosa.', intro: '¡Qué tal! ¿Te gustaría conversar sobre presupuesto y tiempos de convivencia?', gallery: profileGalleries[2] },
-  { id: 3, name: 'Camila Flores', age: 20, career: 'Psicología', uni: 'UPC', campus: 'San Miguel', zone: 'San Miguel', budget: 820, room: 'Compartida', style: 'Tranquilo', habits: ['Madrugador', 'Pet friendly', 'Ordenado'], score: 92, bio: 'Busco un depa calmado, con buena energía y horarios compatibles para estudiar y descansar.', intro: '¡Hola! Vi tu perfil y me pareció súper compatible. ¿Qué valoras más en un roomie?', gallery: profileGalleries[3] },
-  { id: 4, name: 'Andrés Vega', age: 23, career: 'Administración', uni: 'UPC', campus: 'Villa', zone: 'Chorrillos', budget: 880, room: 'Compartida', style: 'Sociable', habits: ['Deportista', 'Cocina en casa', 'No fuma'], score: 89, bio: 'Estudio y practico, así que valoro mucho la responsabilidad, la limpieza y la buena comunicación.', intro: 'Hola, ¿sigues buscando roomie cerca de la sede Villa?', gallery: profileGalleries[4] },
-  { id: 5, name: 'Lucía Mendoza', age: 21, career: 'Comunicación', uni: 'UPC', campus: 'Monterrico', zone: 'Santiago de Surco', budget: 900, room: 'Individual', style: 'Flexible', habits: ['Pet friendly', 'Cocina en casa', 'Ordenado'], score: 87, bio: 'Me encanta crear contenido, estudiar en espacios cómodos y mantener una convivencia amable y organizada.', intro: '¡Holaa! Vi nuestro match, ¿quieres que rompamos el hielo por aquí? ✨', gallery: profileGalleries[5] }
+  { id: 1, name: 'Valeria Torres', age: 21, career: 'Arquitectura', uni: 'UPC', campus: 'Monterrico', zone: 'Monterrico', budget: 950, room: 'Individual', style: 'Tranquilo', habits: ['Ordenado', 'Estudia de noche', 'No fuma'], score: 97, bio: 'Soy estudiante de Arquitectura UPC. Me gustan los espacios bonitos, ordenados y tranquilos para estudiar.', intro: '¡Hola! También busco roomie por la Sede Monterrico 😊 ¿Tú también estudias por aquí?', gallery: profileGalleries[1] },
+  { id: 2, name: 'Diego Ramírez', age: 22, career: 'Ingeniería Industrial', uni: 'UPC', campus: 'Monterrico', zone: 'Monterrico', budget: 1200, room: 'Individual', style: 'Sociable', habits: ['Cocina en casa', 'Ordenado', 'No fuma'], score: 94, bio: 'Me organizo bien con los gastos, practico deporte y busco convivencia clara y respetuosa.', intro: '¡Qué tal! ¿Te gustaría conversar sobre presupuesto y convivencia cerca de Monterrico?', gallery: profileGalleries[2] },
+  { id: 3, name: 'Camila Flores', age: 20, career: 'Psicología', uni: 'UPC', campus: 'Monterrico', zone: 'Monterrico', budget: 820, room: 'Compartida', style: 'Tranquilo', habits: ['Madrugador', 'Pet friendly', 'Ordenado'], score: 92, bio: 'Busco un depa calmado, con buena energía y horarios compatibles para estudiar y descansar.', intro: '¡Hola! Vi tu perfil y me pareció súper compatible. ¿También buscas algo cerca de Sede Monterrico?', gallery: profileGalleries[3] },
+  { id: 4, name: 'Andrés Vega', age: 23, career: 'Administración', uni: 'UPC', campus: 'Monterrico', zone: 'Monterrico', budget: 880, room: 'Compartida', style: 'Sociable', habits: ['Deportista', 'Cocina en casa', 'No fuma'], score: 89, bio: 'Estudio y practico, así que valoro mucho la responsabilidad, la limpieza y la buena comunicación.', intro: 'Hola, ¿sigues buscando roomie cerca de la Sede Monterrico?', gallery: profileGalleries[4] },
+  { id: 5, name: 'Lucía Mendoza', age: 21, career: 'Comunicación', uni: 'UPC', campus: 'Monterrico', zone: 'Monterrico', budget: 900, room: 'Individual', style: 'Flexible', habits: ['Pet friendly', 'Cocina en casa', 'Ordenado'], score: 87, bio: 'Me encanta crear contenido, estudiar en espacios cómodos y mantener una convivencia amable y organizada.', intro: '¡Holaa! Vi nuestro match, ¿quieres conversar sobre opciones cerca de Monterrico? ✨', gallery: profileGalleries[5] }
 ];
 
 const defaultProfile = () => ({
@@ -126,7 +121,7 @@ const defaultProfile = () => ({
   career: careers[0],
   university: 'UPC',
   campus: 'Monterrico',
-  zone: campusDistrict('Monterrico'),
+  zone: 'Monterrico',
   budget: 900,
   schedule: 'Mañana',
   style: 'Tranquilo',
@@ -350,12 +345,12 @@ function readonlyField(label, content) { return `<label class="field-label">${la
 
 function loginPage() {
   const reg = state.authMode === 'register';
-  return shell(`<div class="login-cover"><div class="cover-slideshow" aria-hidden="true"><img src="assets/student-4.webp" alt="Estudiante UPC" class="slide s1"><img src="assets/student-1.webp" alt="Estudiante UPC" class="slide s2"><img src="assets/student-2.webp" alt="Estudiante UPC" class="slide s3"><img src="assets/student-5.webp" alt="Estudiante UPC" class="slide s4"></div><div class="login-cover-shade"></div><div class="login-brand"><img src="assets/icon.png" alt="RoomMatch"><span>Room<span class="lav-text">Match</span></span></div><div class="cover-copy"><span class="cover-pill">✦ COMUNIDAD UNIVERSITARIA UPC</span><h1>Tu espacio.<br>Tu gente.<br><em>Tu match.</em></h1><p>Encuentra roomies UPC compatibles cerca de tu sede.</p><div class="login-faces"><img src="assets/student-1.webp" alt=""><img src="assets/student-6.webp" alt=""><img src="assets/student-2.webp" alt=""><b>Solo estudiantes de la UPC</b></div></div></div><div class="login-form"><div class="login-heading"><div class="upc-inline">${upcBadge()}<span>Universidad Peruana de Ciencias Aplicadas</span></div><h2>${reg ? 'Crea tu cuenta UPC' : 'Ingresa a RoomMatch UPC'}</h2><p class="muted">Conecta con estudiantes de Monterrico, San Isidro, San Miguel y Villa.</p></div><form id="authForm">${reg ? input('Nombre y apellido', 'authName', '', 'text', 'required minlength="3"') + photoChooser('register') : ''}${input('Correo universitario UPC', 'authEmail', '', 'email', 'placeholder="nombre@upc.edu.pe" required')}${input('Contraseña', 'authPassword', '', 'password', 'required minlength="6"')}<label class="checkline"><input type="checkbox" id="terms" ${!reg ? 'checked' : ''} ${reg ? 'required' : ''}><span>${reg ? 'Acepto los términos y política de privacidad (demo).' : 'Mantener la sesión iniciada'}</span></label><button class="btn primary" type="submit">${reg ? 'Crear mi cuenta' : 'Entrar a RoomMatch'} <span>↗</span></button></form><div class="divider-label">o continúa con</div><button class="btn demo-btn" onclick="demo()">✦ Explorar demo interactiva UPC</button><div class="switch-auth">${reg ? '¿Ya tienes cuenta?' : '¿Eres nuevo aquí?'} <button class="small-link" onclick="state.authMode='${reg ? 'login' : 'register'}';pendingPhoto='';render()">${reg ? 'Iniciar sesión' : 'Crear cuenta'}</button></div><p class="caption-note center">Las cuentas, fotos y zonas se guardan en este navegador. No uses contraseñas personales.</p></div>`, false);
+  return shell(`<div class="login-cover"><div class="cover-slideshow" aria-hidden="true"><img src="assets/student-4.webp" alt="Estudiante UPC" class="slide s1"><img src="assets/student-1.webp" alt="Estudiante UPC" class="slide s2"><img src="assets/student-2.webp" alt="Estudiante UPC" class="slide s3"><img src="assets/student-5.webp" alt="Estudiante UPC" class="slide s4"></div><div class="login-cover-shade"></div><div class="login-brand"><img src="assets/icon.png" alt="RoomMatch"><span>Room<span class="lav-text">Match</span></span></div><div class="cover-copy"><span class="cover-pill">✦ COMUNIDAD UNIVERSITARIA UPC</span><h1>Tu espacio.<br>Tu gente.<br><em>Tu match.</em></h1><p>Encuentra roomies UPC compatibles cerca de la Sede Monterrico.</p><div class="login-faces"><img src="assets/student-1.webp" alt=""><img src="assets/student-6.webp" alt=""><img src="assets/student-2.webp" alt=""><b>Solo estudiantes de la UPC</b></div></div></div><div class="login-form"><div class="login-heading"><h2>${reg ? 'Crea tu cuenta RoomMatch' : 'Ingresa a RoomMatch'}</h2><p class="muted">Conecta con estudiantes de la Sede Monterrico.</p></div><form id="authForm">${reg ? input('Nombre y apellido', 'authName', '', 'text', 'required minlength="3"') + photoChooser('register') : ''}${input('Correo universitario UPC', 'authEmail', '', 'email', 'placeholder="nombre@upc.edu.pe" required')}${input('Contraseña', 'authPassword', '', 'password', 'required minlength="6"')}<label class="checkline"><input type="checkbox" id="terms" ${!reg ? 'checked' : ''} ${reg ? 'required' : ''}><span>${reg ? 'Acepto los términos y política de privacidad (demo).' : 'Mantener la sesión iniciada'}</span></label><button class="btn primary" type="submit">${reg ? 'Crear mi cuenta' : 'Entrar a RoomMatch'} <span>↗</span></button></form><div class="divider-label">o continúa con</div><button class="btn demo-btn" onclick="demo()">✦ Explorar demo interactiva</button><div class="switch-auth">${reg ? '¿Ya tienes cuenta?' : '¿Eres nuevo aquí?'} <button class="small-link" onclick="state.authMode='${reg ? 'login' : 'register'}';pendingPhoto='';render()">${reg ? 'Iniciar sesión' : 'Crear cuenta'}</button></div><p class="caption-note center">Las cuentas, fotos y zonas se guardan en este navegador. No uses contraseñas personales.</p></div>`, false);
 }
 function demo() {
   state = initialState();
   state.user = { name: 'Alex UPC', email: 'demo@upc.edu.pe', demo: true };
-  state.profile = { ...defaultProfile(), name: 'Alex UPC', career: 'Administración', university: 'UPC', campus: 'Monterrico', zone: 'Santiago de Surco' };
+  state.profile = { ...defaultProfile(), name: 'Alex UPC', career: 'Administración', university: 'UPC', campus: 'Monterrico', zone: 'Monterrico' };
   state.verified = true;
   go('home');
   toast('¡Bienvenido al demo UPC de RoomMatch!');
@@ -365,31 +360,31 @@ function onboarding() {
   const p = state.profile;
   const s = state.onboardStep;
   const district = campusDistrict(p.campus);
-  const content = s === 0 ? `${input('¿Cómo te llamas?', 'prName', p.name, 'text', 'required')}${select('Carrera universitaria', 'prCareer', careers, p.career)}${readonlyField('Universidad', `<b>UPC · Universidad Peruana de Ciencias Aplicadas</b>`)}` :
-    s === 1 ? `${select('Sede UPC', 'prCampus', campusList, p.campus)}${readonlyField('Distrito de la sede', `<b id="campusDistrictBadge">${district}</b>`)}${input('Presupuesto mensual máximo (S/)', 'prBudget', p.budget, 'number', 'min="300" max="4000" required')}${select('Horario de clases', 'prSchedule', scheduleOptions, p.schedule)}${select('Tipo de habitación', 'prRoom', roomTypes, p.room)}` :
+  const content = s === 0 ? `${input('¿Cómo te llamas?', 'prName', p.name, 'text', 'required')}${select('Carrera universitaria', 'prCareer', careers, p.career)}${readonlyField('Universidad', `<b>UPC</b>`)}` :
+    s === 1 ? `${readonlyField('Sede UPC', `<b id="campusDistrictBadge">Monterrico</b>`)}${input('Presupuesto mensual máximo (S/)', 'prBudget', p.budget, 'number', 'min="300" max="4000" required')}${select('Horario de clases', 'prSchedule', scheduleOptions, p.schedule)}${select('Tipo de habitación', 'prRoom', roomTypes, p.room)}` :
     s === 2 ? `<p class="muted">Tus hábitos ayudan a encontrar una convivencia más compatible.</p>${select('Tu estilo de vida', 'prStyle', lifestyleOptions, p.style)}<div class="field-label">Selecciona tus hábitos</div><div class="option-grid">${habitsOptions.map(h => `<button type="button" class="choice ${p.habits.includes(h) ? 'chosen' : ''}" onclick="toggleHabit('${h}')">${p.habits.includes(h) ? '✓ ' : ''}${h}</button>`).join('')}</div>${zonePhotoChooser('onboard')}` : `<div class="verify-box"><div class="bigicon">🛡</div><h3>Verificación de identidad</h3><p class="muted" style="font-size:13px;margin:9px 0">En la versión de producción, un proveedor externo validaría identidad y condición de estudiante UPC.</p><div class="safety">Este prototipo no solicita DNI ni documentación real. El botón simula el resultado de verificación.</div>${state.verified ? '<div class="verified-success">✓ Verificación simulada completada</div>' : '<button type="button" class="btn outline" onclick="state.verified=true;persist();render();toast(\'Verificación UPC simulada completada\')">✓ Simular verificación</button>'}</div>`;
 
-  return shell(`<div class="subnav"><button class="top-back" onclick="${s === 0 ? "go('login')" : "state.onboardStep--;render()"}">←</button><span class="eyebrow">Configuración de perfil UPC</span></div><h2>${['Cuéntanos sobre ti', 'Tu sede y espacio ideal', 'Cómo vives', 'Tu confianza importa'][s]}</h2><p class="muted" style="font-size:13px;margin:7px 0">Paso ${s + 1} de 4 · Vamos a encontrar tu mejor match UPC.</p><div class="step-dots">${[0, 1, 2, 3].map(n => `<span class="${n <= s ? 'on' : ''}"></span>`).join('')}</div><form id="onboardForm">${content}<button class="btn primary" style="margin-top:23px" type="submit">${s === 3 ? 'Ir a mi inicio →' : 'Continuar →'}</button></form>`, false);
+  return shell(`<div class="subnav"><button class="top-back" onclick="${s === 0 ? "go('login')" : "state.onboardStep--;render()"}">←</button><span class="eyebrow">Configuración de perfil</span></div><h2>${['Cuéntanos sobre ti', 'Tu sede y espacio ideal', 'Cómo vives', 'Tu confianza importa'][s]}</h2><p class="muted" style="font-size:13px;margin:7px 0">Paso ${s + 1} de 4 · Vamos a encontrar tu mejor match en Monterrico.</p><div class="step-dots">${[0, 1, 2, 3].map(n => `<span class="${n <= s ? 'on' : ''}"></span>`).join('')}</div><form id="onboardForm">${content}<button class="btn primary" style="margin-top:23px" type="submit">${s === 3 ? 'Ir a mi inicio →' : 'Continuar →'}</button></form>`, false);
 }
 function toggleHabit(h) { const i = state.profile.habits.indexOf(h); i >= 0 ? state.profile.habits.splice(i, 1) : state.profile.habits.push(h); render(); }
 
 function card(p) {
-  return `<article class="match-card"><button class="fav-btn ${state.saved.includes(p.id) ? 'saved' : ''}" onclick="saveMatch(${p.id})">${state.saved.includes(p.id) ? '♥' : '♡'}</button><div class="match-photo"><img src="assets/student-${people.indexOf(p) + 1}.webp" alt="${esc(p.name)}"><span class="match-score">${p.score}%</span></div><div class="match-card-content"><div class="name-row"><h3>${p.name}</h3>${upcBadge(true)}</div><p class="muted mini-meta">${p.career} · Sede ${p.campus}</p><div class="campus-line">📍 ${p.zone}</div><div class="match-details"><span>🏠 ${p.room}</span><strong>S/ ${p.budget}<small>/mes</small></strong></div><div class="tags"><span class="chip">${p.style === 'Tranquilo' ? '☁' : p.style === 'Sociable' ? '⚡' : '✦'} ${p.style}</span><span class="chip">UPC ${p.campus}</span><span class="chip">✓ ${p.habits[0]}</span></div><div class="match-actions"><button class="btn tiny outline" onclick="details(${p.id})">Ver perfil</button><button class="btn tiny" onclick="openChat(${p.id})">Enviar mensaje ↗</button></div></div></article>`;
+  return `<article class="match-card"><button class="fav-btn ${state.saved.includes(p.id) ? 'saved' : ''}" onclick="saveMatch(${p.id})">${state.saved.includes(p.id) ? '♥' : '♡'}</button><div class="match-photo"><img src="assets/student-${people.indexOf(p) + 1}.webp" alt="${esc(p.name)}"><span class="match-score">${p.score}%</span></div><div class="match-card-content"><div class="name-row"><h3>${p.name}</h3>${upcBadge(true)}</div><p class="muted mini-meta">${p.career} · Sede Monterrico</p><div class="campus-line">📍 ${p.zone}</div><div class="match-details"><span>🏠 ${p.room}</span><strong>S/ ${p.budget}<small>/mes</small></strong></div><div class="tags"><span class="chip">${p.style === 'Tranquilo' ? '☁' : p.style === 'Sociable' ? '⚡' : '✦'} ${p.style}</span><span class="chip">UPC ${p.campus}</span><span class="chip">✓ ${p.habits[0]}</span></div><div class="match-actions"><button class="btn tiny outline" onclick="details(${p.id})">Ver perfil</button><button class="btn tiny" onclick="openChat(${p.id})">Enviar mensaje ↗</button></div></div></article>`;
 }
 
 function home() {
   const n = (state.user?.name || 'Alex').split(' ')[0];
-  return shell(`${header()}<div class="home-greeting"><div><span class="eyebrow">COMUNIDAD UPC ✦</span><h2>¡Hola, ${esc(n)}! <span>👋</span></h2><p class="muted">Tus mejores matches están cerca de tu sede.</p></div><button class="greeting-icon" onclick="go('settings')" aria-label="Abrir mi cuenta"><img src="${state.profile.photo || 'assets/student-2.webp'}" alt="Tu fotografía"></button></div><div class="hero-card photo-hero"><div class="cover-slideshow hero-slideshow"><img src="assets/student-3.webp" alt="Estudiante universitaria UPC" class="slide s1"><img src="assets/student-2.webp" alt="Estudiante universitario UPC" class="slide s2"><img src="assets/student-1.webp" alt="Estudiante universitaria UPC" class="slide s3"><img src="assets/student-4.webp" alt="Estudiante universitario UPC" class="slide s4"></div><div class="hero-overlay"></div><div class="hero-inner"><span class="cover-pill">✦ ROOMIES SOLO UPC</span><h1>Vive mejor.<br><em>Comparte mejor.</em></h1><p>Encuentra compañeros ideales cerca de Monterrico, San Isidro, San Miguel y Villa.</p><button class="btn" onclick="go('matches')">Descubrir matches <span>↗</span></button></div></div><div class="stats"><div class="stat"><strong>${people.length.toString().padStart(2, '0')}</strong><span>Perfiles UPC</span></div><div class="stat"><strong>97<span>%</span></strong><span>Compatibilidad</span></div><div class="stat"><strong>${Object.keys(state.threads).length.toString().padStart(2, '0')}</strong><span>Conversaciones</span></div></div><div class="section-heading"><h3>🔥 Matches para ti</h3><button onclick="go('matches')">Ver todos ↗</button></div><div class="featured-scroll">${people.slice(0, 4).map(p => `<button class="featured-card" onclick="details(${p.id})"><img src="assets/student-${people.indexOf(p) + 1}.webp" alt="${esc(p.name)}"><span class="featured-shade"></span><span class="featured-score">${p.score}%</span><span class="featured-title">${p.name.split(' ')[0]}<small>${p.campus} · ${p.zone}</small></span></button>`).join('')}</div><div class="section-heading"><h3>🏫 Tus sedes UPC</h3><button onclick="go('search')">Explorar ↗</button></div><div class="campus-pills">${CAMPUSES.map(c => `<span class="campus-pill">${upcBadge(true)}<small>${c.campus} · ${c.district}</small></span>`).join('')}</div><div class="section-heading"><h3>💬 Tus conversaciones</h3><button onclick="go('chats')">Abrir chats ↗</button></div><div class="panel">${Object.keys(state.threads).length ? conversations(true).slice(0, 1).join('') : `<div class="empty"><span style="font-size:36px">✉</span><strong>Aún no tienes mensajes</strong>Rompe el hielo con un match UPC.<br><button class="btn tiny" style="margin-top:12px" onclick="go('matches')">Ver matches</button></div>`}</div>`);
+  return shell(`${header()}<div class="home-greeting"><div><span class="eyebrow">COMUNIDAD UPC ✦</span><h2>¡Hola, ${esc(n)}! <span>👋</span></h2><p class="muted">Hay nuevas conexiones esperando por ti en Sede Monterrico.</p></div><button class="greeting-icon" onclick="go('settings')" aria-label="Abrir mi cuenta"><img src="${state.profile.photo || 'assets/student-2.webp'}" alt="Tu fotografía"></button></div><div class="hero-card photo-hero"><div class="cover-slideshow hero-slideshow"><img src="assets/student-3.webp" alt="Estudiante universitaria UPC" class="slide s1"><img src="assets/student-2.webp" alt="Estudiante universitario UPC" class="slide s2"><img src="assets/student-1.webp" alt="Estudiante universitaria UPC" class="slide s3"><img src="assets/student-4.webp" alt="Estudiante universitario UPC" class="slide s4"></div><div class="hero-overlay"></div><div class="hero-inner"><span class="cover-pill">✦ TU COMUNIDAD, TU MATCH</span><h1>Un depa.<br><em>Mil posibilidades.</em></h1><p>Descubre personas que encajan con tu ritmo y presupuesto.</p><button class="btn" onclick="go('matches')">Conocer mis matches <span>↗</span></button></div></div><div class="trust-strip"><span>✦ Matches compatibles</span><span>⌂ Sede Monterrico</span><span>💬 Chat demo</span></div><div class="stats"><div class="stat"><strong>${people.length.toString().padStart(2, '0')}</strong><span>Perfiles UPC</span></div><div class="stat"><strong>97<span>%</span></strong><span>Compatibilidad</span></div><div class="stat"><strong>${Object.keys(state.threads).length.toString().padStart(2, '0')}</strong><span>Conversaciones</span></div></div><div class="section-heading"><h3>🔥 Matches para ti</h3><button onclick="go('matches')">Ver todos ↗</button></div><div class="featured-scroll">${people.slice(0, 4).map(p => `<button class="featured-card" onclick="details(${p.id})"><img src="assets/student-${people.indexOf(p) + 1}.webp" alt="${esc(p.name)}"><span class="featured-shade"></span><span class="featured-score">${p.score}%</span><span class="featured-title">${p.name.split(' ')[0]}<small>Sede Monterrico · ${p.zone}</small></span></button>`).join('')}</div><div class="section-heading"><h3>💬 Tus conversaciones</h3><button onclick="go('chats')">Abrir chats ↗</button></div><div class="panel">${Object.keys(state.threads).length ? conversations(true).slice(0, 1).join('') : `<div class="empty"><span style="font-size:36px">✉</span><strong>Aún no tienes mensajes</strong>Rompe el hielo con un match UPC.<br><button class="btn tiny" style="margin-top:12px" onclick="go('matches')">Ver matches</button></div>`}</div>`);
 }
-function matches() { return shell(`${header('Tus matches')}<h2>Tus mejores conexiones UPC ✨</h2><p class="muted">Perfiles compatibles, verificados en demo y alineados a tu estilo.</p><div>${people.map(card).join('')}</div>`); }
+function matches() { return shell(`${header('Tus matches')}<h2>Personas que hacen match contigo ✨</h2><p class="muted">Perfiles compatibles, verificados en demo y alineados a tu estilo en Sede Monterrico.</p><div>${people.map(card).join('')}</div>`); }
 function filtered() {
   return people.filter(p => (state.filter.zone === 'Todas' || p.zone === state.filter.zone) && (state.filter.campus === 'Todas' || p.campus === state.filter.campus) && p.budget <= state.filter.budget && (state.filter.room === 'Todas' || p.room === state.filter.room) && (state.filter.style === 'Todos' || p.style === state.filter.style) && [p.name, p.career, p.uni, p.zone, p.campus].join(' ').toLowerCase().includes(state.search.toLowerCase()));
 }
 function searchPage() {
   const r = filtered();
-  return shell(`${header('Explorar')}<h2>Encuentra tu lugar UPC ⌕</h2><p class="muted">Filtra por sede, distrito, presupuesto y estilo de vida.</p><div class="input-wrap" style="margin:15px 0"><input aria-label="Buscar" placeholder="⌕  Nombre, carrera, sede o distrito..." id="searchInput" value="${esc(state.search)}" oninput="state.search=this.value;updateResults()"></div><div class="panel"><h3>Personaliza tu búsqueda</h3>${select('Sede UPC', 'filterCampus', ['Todas', ...campusList], state.filter.campus)}${select('Distrito', 'filterZone', ['Todas', ...districtList], state.filter.zone)}<label class="field-label">Presupuesto máximo</label><div class="slider-row"><input type="range" id="filterBudget" min="500" max="1600" step="50" value="${state.filter.budget}" oninput="state.filter.budget=Number(this.value);document.getElementById('budgetValue').innerText='S/ '+this.value;updateResults()"><strong id="budgetValue" style="white-space:nowrap">S/ ${state.filter.budget}</strong></div><div class="form-grid">${select('Habitación', 'filterRoom', ['Todas', ...roomTypes], state.filter.room)}${select('Estilo', 'filterStyle', ['Todos', ...lifestyleOptions], state.filter.style)}</div><button class="small-link" onclick="resetFilters()">↺ Limpiar filtros</button></div><div class="section-heading"><h3>Resultados</h3><span class="result-count" id="resultCount">${r.length} perfiles</span></div><div id="results">${r.length ? r.map(card).join('') : `<div class="empty">⌕ <strong>Sin coincidencias</strong>Prueba otros filtros para descubrir perfiles UPC.</div>`}</div>`);
+  return shell(`${header('Explorar')}<h2>Tu próximo espacio está aquí ⌕</h2><p class="muted">Filtra por presupuesto, habitación y estilo de vida.</p><div class="input-wrap" style="margin:15px 0"><input aria-label="Buscar" placeholder="⌕  Nombre, carrera o habitación..." id="searchInput" value="${esc(state.search)}" oninput="state.search=this.value;updateResults()"></div><div class="panel"><h3>Personaliza tu búsqueda</h3>${select('Zona', 'filterZone', ['Todas', ...districtList], state.filter.zone)}<label class="field-label">Presupuesto máximo</label><div class="slider-row"><input type="range" id="filterBudget" min="500" max="1600" step="50" value="${state.filter.budget}" oninput="state.filter.budget=Number(this.value);document.getElementById('budgetValue').innerText='S/ '+this.value;updateResults()"><strong id="budgetValue" style="white-space:nowrap">S/ ${state.filter.budget}</strong></div><div class="form-grid">${select('Habitación', 'filterRoom', ['Todas', ...roomTypes], state.filter.room)}${select('Estilo', 'filterStyle', ['Todos', ...lifestyleOptions], state.filter.style)}</div><button class="small-link" onclick="resetFilters()">↺ Limpiar filtros</button></div><div class="section-heading"><h3>Resultados</h3><span class="result-count" id="resultCount">${r.length} perfiles</span></div><div id="results">${r.length ? r.map(card).join('') : `<div class="empty">⌕ <strong>Sin coincidencias</strong>Prueba otros filtros para descubrir perfiles en Monterrico.</div>`}</div>`);
 }
-function updateResults() { const r = filtered(); const box = $('#results'); if (box) { box.innerHTML = r.length ? r.map(card).join('') : `<div class="empty">⌕ <strong>Sin coincidencias</strong>Prueba otros filtros para descubrir perfiles UPC.</div>`; $('#resultCount').textContent = r.length + ' perfiles'; } }
+function updateResults() { const r = filtered(); const box = $('#results'); if (box) { box.innerHTML = r.length ? r.map(card).join('') : `<div class="empty">⌕ <strong>Sin coincidencias</strong>Prueba otros filtros para descubrir perfiles en Monterrico.</div>`; $('#resultCount').textContent = r.length + ' perfiles'; } }
 function resetFilters() { state.filter = { zone: 'Todas', campus: 'Todas', budget: 1300, room: 'Todas', style: 'Todos' }; state.search = ''; persist(); render(); }
 function conversations(compact = false) {
   const ids = Object.keys(state.threads);
@@ -400,7 +395,7 @@ function conversations(compact = false) {
   });
 }
 function chats() {
-  return shell(`${header('Mensajes')}<h2>Tus conversaciones 💬</h2><p class="muted">Conecta de forma segura con tus matches UPC.</p><div class="panel" style="margin-top:18px">${Object.keys(state.threads).length ? conversations().join('') : `<div class="empty"><span style="font-size:36px">✉</span><strong>Sin mensajes todavía</strong>¡Tus futuros roomies UPC te están esperando!<br><button class="btn tiny" style="margin-top:12px" onclick="go('matches')">Descubrir personas</button></div>`}</div><div class="safety">🛡 No compartas contraseñas, documentos ni dinero con personas que aún no conoces.</div>`);
+  return shell(`${header('Mensajes')}<h2>Tus conversaciones 💬</h2><p class="muted">Conecta de forma segura con tus matches de Sede Monterrico.</p><div class="panel" style="margin-top:18px">${Object.keys(state.threads).length ? conversations().join('') : `<div class="empty"><span style="font-size:36px">✉</span><strong>Sin mensajes todavía</strong>¡Tus futuros roomies de Monterrico te están esperando!<br><button class="btn tiny" style="margin-top:12px" onclick="go('matches')">Descubrir personas</button></div>`}</div><div class="safety">🛡 No compartas contraseñas, documentos ni dinero con personas que aún no conoces.</div>`);
 }
 function openChat(id) { const p = people.find(p => p.id === Number(id)); if (!state.threads[id]) state.threads[id] = [{ mine: false, text: p.intro, time: '10:24' }]; state.selectedChat = Number(id); go('chat'); }
 function chatTimestamp() { const d = new Date(); return d.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' }); }
@@ -408,13 +403,13 @@ function demoReply(text, person) {
   const t = text.toLowerCase();
   if (/hola|buenas|hey|qué tal|que tal/.test(t)) return `¡Hola! 😊 Soy ${person.name.split(' ')[0]}. Qué bueno saludarte. ¿Buscas roomie cerca de la sede ${person.campus}?`;
   if (/presupuesto|cu[aá]nto|s\/|precio/.test(t)) return `Mi rango ideal está por S/ ${person.budget}. También puedo conversar si el depa y la zona valen la pena.`;
-  if (/sede|campus|universidad|upc/.test(t)) return `Yo estoy más cerca de ${person.campus} en ${person.zone}. Me ayuda vivir en una zona conectada con la UPC.`;
+  if (/sede|campus|universidad|upc/.test(t)) return `Yo estoy más cerca de ${person.campus} en ${person.zone}. Me ayuda vivir en una zona conectada con la Sede Monterrico.`;
   if (/h[aá]bitos|orden|limpi/.test(t)) return `Para mí es importante mantener orden, respetar horarios y comunicarnos bien. ${person.habits[0]} es súper importante para mí.`;
   if (/romper|hielo/.test(t)) return `¡Rompo el hielo feliz! ☕ Podemos empezar contando nuestros horarios, presupuesto y qué ambiente buscamos en casa.`;
   const options = [
     '¡Qué buena idea! 😊 Cuéntame qué es lo más importante para ti al compartir un departamento.',
     'Me parece interesante. ¿Prefieres una habitación individual o compartida?',
-    '¡Gracias por escribirme! 💜 ¿Qué presupuesto y zona UPC tienes en mente?',
+    '¡Gracias por escribirme! 💜 ¿Qué presupuesto y zona de Monterrico tienes en mente?',
     '¡Suena bien! Me gustaría conversar sobre horarios y hábitos antes de decidir.'
   ];
   return options[(t.length + person.id) % options.length];
@@ -441,7 +436,7 @@ function addMessage(text) {
 function chat() {
   const p = people.find(x => x.id === Number(state.selectedChat));
   const thread = state.threads[state.selectedChat] || [];
-  return shell(`${header('Chat', 'chats')}<div class="chat-head">${avatar(p, 'small')}<div><b>${p.name}</b><div class="muted small">${upcBadge(true)} · ${p.campus}</div></div></div><div class="icebreakers"><button class="chip" onclick="quickMessage('¡Hola! ¿Sigues buscando roomie?')">Romper el hielo</button><button class="chip" onclick="quickMessage('¿Qué presupuesto manejas?')">Presupuesto</button><button class="chip" onclick="quickMessage('¿Cerca de qué sede UPC buscas?')">Sede UPC</button></div><div class="message-scroll" id="messageScroll">${thread.map(m => `<div class="msg ${m.mine ? 'mine' : ''}"><div class="bubble">${esc(m.text)}</div><small>${m.time}</small></div>`).join('')}<div class="typing" id="typingIndicator" hidden>Está escribiendo…</div></div><form id="chatForm" class="chat-form"><input id="messageInput" placeholder="Escribe tu mensaje"><button class="btn tiny" type="submit">Enviar</button></form>`);
+  return shell(`${header('Chat', 'chats')}<div class="chat-head">${avatar(p, 'small')}<div><b>${p.name}</b><div class="muted small">${upcBadge(true)} · Sede Monterrico</div></div></div><div class="icebreakers"><button class="chip" onclick="quickMessage('¡Hola! ¿Sigues buscando roomie?')">Romper el hielo</button><button class="chip" onclick="quickMessage('¿Qué presupuesto manejas?')">Presupuesto</button><button class="chip" onclick="quickMessage('¿Buscas algo por Monterrico?')">Monterrico</button></div><div class="message-scroll" id="messageScroll">${thread.map(m => `<div class="msg ${m.mine ? 'mine' : ''}"><div class="bubble">${esc(m.text)}</div><small>${m.time}</small></div>`).join('')}<div class="typing" id="typingIndicator" hidden>Está escribiendo…</div></div><form id="chatForm" class="chat-form"><input id="messageInput" placeholder="Escribe tu mensaje"><button class="btn tiny" type="submit">Enviar</button></form>`);
 }
 function quickMessage(text) { addMessage(text); }
 
@@ -514,14 +509,27 @@ document.addEventListener('keydown',e=>{
 function settings() {
   const p = state.profile;
   const gallery = (p.zonePhotos || []).length ? p.zonePhotos.map((src,i) => ({ src, caption: `Foto subida por el usuario ${i+1}` })) : seededGallery((p.name||state.user?.name||'UPC') + '-' + (p.campus||'Monterrico'), p.campus || 'Monterrico');
-  return shell(`${header('Mi cuenta')}<div class="profile-banner">${avatar({ name: p.name || state.user.name, photo: p.photo }, 'large')}<h2>${esc(p.name || state.user.name)}</h2><p class="muted">${esc(p.career || 'Estudiante universitario')} · UPC · Sede ${esc(p.campus)}</p><div class="upc-banner-row">${upcBadge()}<span class="chip gold">${state.verified ? '✦ Verificación UPC demo' : '○ Pendiente de verificación'}</span></div></div><div class="section-heading"><h3>Mi perfil</h3><button onclick="state.onboardStep=0;go('onboard')">Editar →</button></div><div class="panel"><p>🏫 UPC · Sede ${esc(p.campus)}</p><p>⌖ ${esc(p.zone)} · S/ ${esc(p.budget)}/mes</p><p>◷ ${esc(p.schedule)} · ${esc(p.style)}</p><p>⌂ Habitación ${esc(p.room.toLowerCase())}</p></div>${photoChooser('edit')}<div class="panel"><h3 style="margin-bottom:10px">Fotos opcionales de zona / habitación</h3>${zonePhotoChooser('edit')}</div><div class="section-heading"><h3>Galería visual</h3><span class="result-count">${gallery.length} fotos</span></div>${gallery.length ? profileGallery(gallery) : '<div class="empty">Sin fotos todavía</div>'}<h3 style="margin:18px 0 10px">Seguridad y configuración</h3><div class="settings-row"><span>🛡</span><div><b>Verificación de identidad</b><small>${state.verified ? 'Verificado solo en el demo' : 'Completar proceso'}</small></div><button class="small-link" onclick="state.modal={type:'verify'};renderModal()">Ver</button></div><div class="settings-row"><span>🔔</span><div><b>Notificaciones</b><small>Alertas de nuevos matches</small></div><button class="toggle ${state.notifications ? 'on' : ''}" aria-label="Activar notificaciones" onclick="state.notifications=!state.notifications;persist();render()"></button></div><div class="settings-row"><span>🔐</span><div><b>Privacidad del perfil</b><small>Mostrar perfil a otros estudiantes UPC</small></div><button class="toggle ${state.privacy ? 'on' : ''}" aria-label="Visibilidad del perfil" onclick="state.privacy=!state.privacy;persist();render()"></button></div><button class="settings-row" onclick="state.modal={type:'safety'};renderModal()"><span>⚑</span><div><b>Centro de seguridad</b><small>Consejos, reportes y convivencia</small></div><b>›</b></button><button class="settings-row" onclick="state.modal={type:'ratings'};renderModal()"><span>★</span><div><b>Calificaciones y reseñas</b><small>${state.ratings.length} reseñas de demostración</small></div><b>›</b></button><p class="caption-note center">RoomMatch UPC · Prototipo académico v9.0</p>`);
+  return shell(`${header('Mi cuenta')}<div class="profile-banner">${avatar({ name: p.name || state.user.name, photo: p.photo }, 'large')}<h2>${esc(p.name || state.user.name)}</h2><p class="muted">${esc(p.career || 'Estudiante universitario')} · UPC · Sede Monterrico</p><div class="upc-banner-row">${upcBadge()}<span class="chip gold">${state.verified ? '✦ Verificación UPC demo' : '○ Pendiente de verificación'}</span></div></div><div class="section-heading"><h3>Mi perfil</h3><button onclick="state.onboardStep=0;go('onboard')">Editar →</button></div><div class="panel"><p>🏫 UPC · Sede Monterrico</p><p>⌖ ${esc(p.zone)} · S/ ${esc(p.budget)}/mes</p><p>◷ ${esc(p.schedule)} · ${esc(p.style)}</p><p>⌂ Habitación ${esc(p.room.toLowerCase())}</p></div>${photoChooser('edit')}<div class="panel"><h3 style="margin-bottom:10px">Fotos opcionales de zona / habitación</h3>${zonePhotoChooser('edit')}</div><div class="section-heading"><h3>Galería visual</h3><span class="result-count">${gallery.length} fotos</span></div>${gallery.length ? profileGallery(gallery) : '<div class="empty">Sin fotos todavía</div>'}<h3 style="margin:18px 0 10px">Seguridad y configuración</h3><div class="settings-row"><span>🛡</span><div><b>Verificación de identidad</b><small>${state.verified ? 'Verificado solo en el demo' : 'Completar proceso'}</small></div><button class="small-link" onclick="state.modal={type:'verify'};renderModal()">Ver</button></div><div class="settings-row"><span>🔔</span><div><b>Notificaciones</b><small>Alertas de nuevos matches</small></div><button class="toggle ${state.notifications ? 'on' : ''}" aria-label="Activar notificaciones" onclick="state.notifications=!state.notifications;persist();render()"></button></div><div class="settings-row"><span>🔐</span><div><b>Privacidad del perfil</b><small>Mostrar perfil a otros estudiantes de Monterrico</small></div><button class="toggle ${state.privacy ? 'on' : ''}" aria-label="Visibilidad del perfil" onclick="state.privacy=!state.privacy;persist();render()"></button></div><button class="settings-row" onclick="state.modal={type:'safety'};renderModal()"><span>⚑</span><div><b>Centro de seguridad</b><small>Consejos, reportes y convivencia</small></div><b>›</b></button><button class="settings-row" onclick="state.modal={type:'ratings'};renderModal()"><span>★</span><div><b>Calificaciones y reseñas</b><small>${state.ratings.length} reseñas de demostración</small></div><b>›</b></button><p class="caption-note center">RoomMatch · Experiencia demo V11</p>`);
 }
 function logout() { for (const timer of replyTimers.values()) clearTimeout(timer); replyTimers.clear(); if (state.user && !state.user.demo) persist(); localStorage.removeItem(SESSION_KEY); state = initialState(); pendingPhoto = ''; pendingZonePhotos = []; render(); toast('Sesión cerrada. Tu cuenta sigue guardada'); }
 function toggleFullscreen() {
+  const isiPhone = /iPhone|iPod/i.test(navigator.userAgent);
+  const isiPadOS = /Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
+  const usePseudo = isiPhone || isiPadOS;
+  if (usePseudo) {
+    document.body.classList.toggle('pseudo-fullscreen');
+    document.querySelector('.phone-shell')?.classList.toggle('pseudo-fullscreen-shell');
+    toast(document.body.classList.contains('pseudo-fullscreen') ? 'Modo pantalla completa activado' : 'Pantalla completa desactivada');
+    return;
+  }
   const doc = document;
   if (!doc.fullscreenElement) {
     const el = document.documentElement;
-    (el.requestFullscreen ? el.requestFullscreen() : Promise.reject()).then(() => toast('Modo pantalla completa activado')).catch(() => toast('Tu navegador no permite pantalla completa aquí'));
+    (el.requestFullscreen ? el.requestFullscreen() : Promise.reject()).then(() => toast('Modo pantalla completa activado')).catch(() => {
+      document.body.classList.toggle('pseudo-fullscreen');
+      document.querySelector('.phone-shell')?.classList.toggle('pseudo-fullscreen-shell');
+      toast(document.body.classList.contains('pseudo-fullscreen') ? 'Modo pantalla completa activado' : 'Pantalla completa desactivada');
+    });
   } else {
     (doc.exitFullscreen ? doc.exitFullscreen() : Promise.resolve()).then(() => toast('Pantalla completa desactivada')).catch(() => {});
   }
@@ -566,8 +574,6 @@ function bind() {
   const auth = $('#authForm'); if (auth) auth.onsubmit = authenticate;
   ['registerPhoto', 'editPhoto'].forEach(id => { const el = $('#' + id); if (el) el.onchange = handlePhotoChange; });
   ['onboardZonePhotos', 'editZonePhotos'].forEach(id => { const el = $('#' + id); if (el) el.onchange = handleZoneGalleryChange; });
-  const campus = $('#prCampus');
-  if (campus) campus.onchange = () => { state.profile.campus = campus.value; state.profile.zone = campusDistrict(campus.value); const target = $('#campusDistrictBadge'); if (target) target.textContent = state.profile.zone; };
   const form = $('#onboardForm');
   if (form) form.onsubmit = e => {
     e.preventDefault();
@@ -579,8 +585,8 @@ function bind() {
       p.career = $('#prCareer').value;
       p.university = 'UPC';
     } else if (s === 1) {
-      p.campus = $('#prCampus').value;
-      p.zone = campusDistrict(p.campus);
+      p.campus = 'Monterrico';
+      p.zone = 'Monterrico';
       p.budget = Number($('#prBudget').value);
       p.schedule = $('#prSchedule').value;
       p.room = $('#prRoom').value;
@@ -588,7 +594,7 @@ function bind() {
       p.style = $('#prStyle').value;
       p.zonePhotos = pendingZonePhotos.slice();
     }
-    if (s === 3) { go('home'); toast('¡Tu perfil UPC está listo!'); }
+    if (s === 3) { go('home'); toast('¡Tu perfil está listo!'); }
     else { state.onboardStep++; persist(); render(); }
   };
   ['Campus', 'Zone', 'Room', 'Style'].forEach(k => {

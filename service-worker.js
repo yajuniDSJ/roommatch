@@ -1,4 +1,4 @@
-const CACHE='roommatch-upc-v9-2026';
+const CACHE='roommatch-upc-v11a-2026';
 const ASSETS=[
   './','index.html','style.css','app.js','manifest.webmanifest',
   'assets/logo.png','assets/icon.png','assets/upc-logo.png','assets/portada-whatsapp-roommatch.jpg',
