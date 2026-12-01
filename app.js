@@ -512,28 +512,80 @@ function settings() {
   return shell(`${header('Mi cuenta')}<div class="profile-banner">${avatar({ name: p.name || state.user.name, photo: p.photo }, 'large')}<h2>${esc(p.name || state.user.name)}</h2><p class="muted">${esc(p.career || 'Estudiante universitario')} · UPC · Sede Monterrico</p><div class="upc-banner-row">${upcBadge()}<span class="chip gold">${state.verified ? '✦ Verificación UPC demo' : '○ Pendiente de verificación'}</span></div></div><div class="section-heading"><h3>Mi perfil</h3><button onclick="state.onboardStep=0;go('onboard')">Editar →</button></div><div class="panel"><p>🏫 UPC · Sede Monterrico</p><p>⌖ ${esc(p.zone)} · S/ ${esc(p.budget)}/mes</p><p>◷ ${esc(p.schedule)} · ${esc(p.style)}</p><p>⌂ Habitación ${esc(p.room.toLowerCase())}</p></div>${photoChooser('edit')}<div class="panel"><h3 style="margin-bottom:10px">Fotos opcionales de zona / habitación</h3>${zonePhotoChooser('edit')}</div><div class="section-heading"><h3>Galería visual</h3><span class="result-count">${gallery.length} fotos</span></div>${gallery.length ? profileGallery(gallery) : '<div class="empty">Sin fotos todavía</div>'}<h3 style="margin:18px 0 10px">Seguridad y configuración</h3><div class="settings-row"><span>🛡</span><div><b>Verificación de identidad</b><small>${state.verified ? 'Verificado solo en el demo' : 'Completar proceso'}</small></div><button class="small-link" onclick="state.modal={type:'verify'};renderModal()">Ver</button></div><div class="settings-row"><span>🔔</span><div><b>Notificaciones</b><small>Alertas de nuevos matches</small></div><button class="toggle ${state.notifications ? 'on' : ''}" aria-label="Activar notificaciones" onclick="state.notifications=!state.notifications;persist();render()"></button></div><div class="settings-row"><span>🔐</span><div><b>Privacidad del perfil</b><small>Mostrar perfil a otros estudiantes de Monterrico</small></div><button class="toggle ${state.privacy ? 'on' : ''}" aria-label="Visibilidad del perfil" onclick="state.privacy=!state.privacy;persist();render()"></button></div><button class="settings-row" onclick="state.modal={type:'safety'};renderModal()"><span>⚑</span><div><b>Centro de seguridad</b><small>Consejos, reportes y convivencia</small></div><b>›</b></button><button class="settings-row" onclick="state.modal={type:'ratings'};renderModal()"><span>★</span><div><b>Calificaciones y reseñas</b><small>${state.ratings.length} reseñas de demostración</small></div><b>›</b></button><p class="caption-note center">RoomMatch · Experiencia demo V11</p>`);
 }
 function logout() { for (const timer of replyTimers.values()) clearTimeout(timer); replyTimers.clear(); if (state.user && !state.user.demo) persist(); localStorage.removeItem(SESSION_KEY); state = initialState(); pendingPhoto = ''; pendingZonePhotos = []; render(); toast('Sesión cerrada. Tu cuenta sigue guardada'); }
-function toggleFullscreen() {
-  const isiPhone = /iPhone|iPod/i.test(navigator.userAgent);
-  const isiPadOS = /Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
-  const usePseudo = isiPhone || isiPadOS;
-  if (usePseudo) {
-    document.body.classList.toggle('pseudo-fullscreen');
-    document.querySelector('.phone-shell')?.classList.toggle('pseudo-fullscreen-shell');
-    toast(document.body.classList.contains('pseudo-fullscreen') ? 'Modo pantalla completa activado' : 'Pantalla completa desactivada');
-    return;
-  }
-  const doc = document;
-  if (!doc.fullscreenElement) {
-    const el = document.documentElement;
-    (el.requestFullscreen ? el.requestFullscreen() : Promise.reject()).then(() => toast('Modo pantalla completa activado')).catch(() => {
-      document.body.classList.toggle('pseudo-fullscreen');
-      document.querySelector('.phone-shell')?.classList.toggle('pseudo-fullscreen-shell');
-      toast(document.body.classList.contains('pseudo-fullscreen') ? 'Modo pantalla completa activado' : 'Pantalla completa desactivada');
-    });
-  } else {
-    (doc.exitFullscreen ? doc.exitFullscreen() : Promise.resolve()).then(() => toast('Pantalla completa desactivada')).catch(() => {});
+function isIOSDevice() {
+  return /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    (/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+}
+function isInstalledWebApp() {
+  return Boolean(navigator.standalone) ||
+    (typeof window.matchMedia === 'function' && window.matchMedia('(display-mode: standalone)').matches);
+}
+function applyImmersiveMode(enabled) {
+  document.body.classList.toggle('pseudo-fullscreen', enabled);
+  document.querySelector('.phone-shell')?.classList.toggle('pseudo-fullscreen-shell', enabled);
+  const button = document.querySelector('.fullscreen-fab');
+  if (button) {
+    button.setAttribute('aria-pressed', String(enabled));
+    button.setAttribute('title', enabled ? 'Salir de vista ampliada' : 'Pantalla completa');
   }
 }
+function closeIPhoneHelp() {
+  document.querySelector('#iosFullscreenHelp')?.remove();
+}
+function showIPhoneHelp() {
+  closeIPhoneHelp();
+  const wrapper = document.createElement('div');
+  wrapper.id = 'iosFullscreenHelp';
+  wrapper.className = 'ios-install-backdrop';
+  wrapper.setAttribute('role', 'presentation');
+  wrapper.innerHTML = `<div class="ios-install-panel" role="dialog" aria-modal="true" aria-labelledby="iosInstallTitle">
+    <button type="button" class="ios-install-close" onclick="closeIPhoneHelp()" aria-label="Cerrar">×</button>
+    <div class="ios-install-icon" aria-hidden="true">⌗</div>
+    <h2 id="iosInstallTitle">RoomMatch en pantalla completa</h2>
+    <p>En iPhone, Safari no puede ocultar sus barras mediante un botón web. Para abrir RoomMatch como una aplicación:</p>
+    <ol><li>Abre esta página en <strong>Safari</strong>.</li>
+    <li>Presiona <strong>Compartir</strong> <span aria-hidden="true">⇧</span>.</li>
+    <li>Elige <strong>Agregar a pantalla de inicio</strong>.</li>
+    <li>Activa <strong>Abrir como app</strong> si aparece y pulsa <strong>Agregar</strong>.</li>
+    <li>Abre <strong>RoomMatch</strong> desde su icono en tu iPhone.</li></ol>
+    <button type="button" class="ios-install-primary" onclick="applyImmersiveMode(true);closeIPhoneHelp();toast('Vista adaptada activada')">Usar vista ampliada en Safari</button>
+    <button type="button" class="ios-install-secondary" onclick="closeIPhoneHelp()">Cerrar</button>
+    <p class="ios-install-note">La vista ampliada ocupa el espacio disponible, pero solo el acceso como app evita las barras habituales de Safari.</p>
+  </div>`;
+  wrapper.addEventListener('click', e => { if (e.target === wrapper) closeIPhoneHelp(); });
+  document.body.appendChild(wrapper);
+}
+function toggleFullscreen() {
+  if (isIOSDevice()) {
+    if (isInstalledWebApp()) {
+      // Standalone iOS already removes Safari navigation chrome.
+      const enable = !document.body.classList.contains('pseudo-fullscreen');
+      applyImmersiveMode(enable);
+      toast(enable ? 'Vista ampliada activada' : 'Vista ampliada desactivada');
+    } else if (document.body.classList.contains('pseudo-fullscreen')) {
+      applyImmersiveMode(false);
+      toast('Vista ampliada desactivada');
+    } else {
+      showIPhoneHelp();
+    }
+    return;
+  }
+  if (document.fullscreenElement) {
+    document.exitFullscreen?.().catch(() => {
+      applyImmersiveMode(false);
+    });
+  } else if (document.documentElement.requestFullscreen) {
+    document.documentElement.requestFullscreen().catch(() => {
+      applyImmersiveMode(true);
+      toast('Vista ampliada activada');
+    });
+  } else {
+    const enable = !document.body.classList.contains('pseudo-fullscreen');
+    applyImmersiveMode(enable);
+    toast(enable ? 'Vista ampliada activada' : 'Vista ampliada desactivada');
+  }
+}
+
 function renderModal() {
   const m = state.modal;
   if (!m) { $('#modalRoot')?.remove(); return; }

@@ -1,7 +1,7 @@
-const CACHE='roommatch-upc-v11a-2026';
+const CACHE='roommatch-upc-v11-iphone-corrected-2026';
 const ASSETS=[
   './','index.html','style.css','app.js','manifest.webmanifest',
-  'assets/logo.png','assets/icon.png','assets/upc-logo.png','assets/portada-whatsapp-roommatch.jpg',
+  'assets/logo.png','assets/icon.png','assets/apple-touch-icon.png','assets/upc-logo.png','assets/portada-whatsapp-roommatch.jpg',
   ...Array.from({length:6},(_,i)=>`assets/student-${i+1}.webp`),
   ...Array.from({length:4},(_,i)=>`assets/gallery-zone-${i+1}.png`),
   ...Array.from({length:4},(_,i)=>`assets/gallery-room-${i+1}.png`),

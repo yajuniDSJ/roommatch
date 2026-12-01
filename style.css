@@ -241,3 +241,19 @@ body.pseudo-fullscreen .login-cover{border-radius:0 0 32px 32px}
 @media(max-width:390px){.cover-copy h1{font-size:29px}.cover-proof span{font-size:9px}.login-cover{min-height:370px}.login-form{padding-left:19px;padding-right:19px}.trust-strip span{font-size:9px;padding:6px 8px}.v9-gallery-slide{height:242px}}
 @media(max-height:720px) and (max-width:850px){.login-cover{height:365px;min-height:365px}.cover-copy h1{font-size:29px}}
 @media(prefers-reduced-motion:reduce){.tabicon,.login-form .btn,.featured-card{transition:none}}
+
+/* iPhone: help overlay only; original RoomMatch screens and styling unchanged. */
+.ios-install-backdrop{position:fixed;inset:0;z-index:2147483645;display:flex;align-items:flex-end;justify-content:center;background:rgba(8,16,44,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:0}
+.ios-install-panel{position:relative;width:min(100%,450px);max-height:calc(100dvh - env(safe-area-inset-top,0px) - 18px);overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff;color:#14274e;border-radius:27px 27px 0 0;padding:27px 24px calc(22px + env(safe-area-inset-bottom,0px));box-shadow:0 -15px 55px #101a4c50;font:14px/1.5 'Source Sans 3',sans-serif}
+.ios-install-panel h2{font:800 21px/1.25 Poppins,sans-serif;margin:10px 35px 10px 0}
+.ios-install-panel p{font-size:14px;color:#56617b;margin:8px 0 15px}
+.ios-install-panel ol{margin:10px 0 20px;padding-left:22px}
+.ios-install-panel li{margin:9px 0;padding-left:4px}
+.ios-install-icon{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(120deg,#3762ef,#8264e7);color:white;font-size:26px}
+.ios-install-close{position:absolute;right:18px;top:18px;width:35px;height:35px;border-radius:50%;border:0;background:#f0edff;color:#26366a;font-size:24px;line-height:1}
+.ios-install-primary,.ios-install-secondary{display:block;width:100%;min-height:45px;border-radius:14px;border:0;font:700 13px Poppins,sans-serif}
+.ios-install-primary{background:linear-gradient(105deg,#365cf3,#7960ee);color:white}
+.ios-install-secondary{margin-top:8px;background:#f3f0ff;color:#5141a3}
+.ios-install-panel .ios-install-note{font-size:11px;color:#9299b2;text-align:center;margin:13px 0 0}
+@media(max-width:850px){.phone-shell{height:100dvh;height:100svh;min-height:0}.screen{height:100%}.tabbar{padding-bottom:calc(13px + env(safe-area-inset-bottom,0px))}}
+@supports(height:100dvh){@media(max-width:850px){.phone-shell{height:100dvh}}}
